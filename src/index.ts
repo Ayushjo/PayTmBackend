@@ -1,11 +1,17 @@
-import express from "express"
-import dotenv from "dotenv"
-import connectDB from "./db/index"
+import express from "express";
+import dotenv from "dotenv";
+import connectDB from "./db/index";
 import logger from "./logger";
 import morgan from "morgan";
+import cors from "cors";
 const app = express();
+app.use(
+  cors({
+    origin: "http://localhost:3600",
+  })
+);
 dotenv.config();
-app.use(express.json())
+app.use(express.json());
 const morganFormat = ":method :url :status :response-time ms";
 app.use(
   morgan(morganFormat, {
@@ -22,12 +28,15 @@ app.use(
     },
   })
 );
-const PORT = process.env.PORT || 3700
+const PORT = process.env.PORT || 3700;
 
-import userRouter from "./routes/userRoutes"
+import userRouter from "./routes/userRoutes";
 
-app.use("/api/v1/users", userRouter)
+app.use("/api/v1/users", userRouter);
 
+import accountRouter from "./routes/accountRoutes";
+
+app.use("/api/v1/account", accountRouter);
 connectDB()
   .then(() => {
     app.listen(PORT, () => {
@@ -37,4 +46,3 @@ connectDB()
   .catch((error) => {
     logger.error(error);
   });
-

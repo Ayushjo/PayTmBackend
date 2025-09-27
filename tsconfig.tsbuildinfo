@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/logger.ts","./src/controllers/usercontroller.ts","./src/db/index.ts","./src/models/usermodel.ts","./src/routes/userroutes.ts"],"version":"5.9.2"}
+{"root":["./src/index.ts","./src/logger.ts","./src/controllers/accountcontroller.ts","./src/controllers/usercontroller.ts","./src/db/index.ts","./src/middlewares/authchecker.ts","./src/models/bankmodel.ts","./src/models/usermodel.ts","./src/routes/accountroutes.ts","./src/routes/userroutes.ts"],"version":"5.9.2"}
